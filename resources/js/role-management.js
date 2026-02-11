@@ -1,4 +1,3 @@
-// User Role Management Modal Functions
 
 function openRoleModal(userId, userName, userRoles) {
     const modal = document.getElementById('roleModal');
@@ -9,18 +8,15 @@ function openRoleModal(userId, userName, userRoles) {
     nameSpan.textContent = userName;
     form.action = `/dashboard/users/${userId}/roles`;
     
-    // Reset checkboxes
     document.querySelectorAll('input[name="roles[]"]').forEach(cb => {
         cb.checked = false;
     });
 
-    // Set checkboxes for user's current roles
     userRoles.forEach(roleId => {
         const checkbox = document.getElementById('role_' + roleId);
         if(checkbox) checkbox.checked = true;
     });
 
-    // Show modal with animation
     modal.classList.remove('hidden');
     setTimeout(() => {
         modal.classList.remove('opacity-0');
@@ -44,7 +40,6 @@ function closeRoleModal() {
     }, 300);
 }
 
-// Close modal when clicking outside
 document.addEventListener('DOMContentLoaded', function() {
     const modal = document.getElementById('roleModal');
     if (modal) {
@@ -56,6 +51,5 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Make functions globally available
 window.openRoleModal = openRoleModal;
 window.closeRoleModal = closeRoleModal;

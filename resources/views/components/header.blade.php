@@ -16,8 +16,10 @@
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex gap-8 items-center">
           <a href="{{ route('home') }}" class="text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">Accueil</a>
-          <a href="{{route('products') }}" class="text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">Shop Products</a>
-          <a href="#" class="text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">Resources</a>
+          <a href="{{route('products') }}" class="text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">Products</a>
+          @auth
+          <a href="{{ route('favorite.list') }}" class="text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">Favorites</a>
+          @endauth
           
           <a href="#" id="desktopDashboardLink" class="hidden text-slate-800 no-underline font-medium text-[0.95rem] hover:text-primary transition-colors">My Garden</a>
 
@@ -25,10 +27,10 @@
             <!-- Guest State Buttons -->
             @guest
             <div id="guestButtons" class="flex gap-4">
-                <a href="{{ route('auth.login') }}"  class="inline-flex items-center gap-2 px-7 py-2 rounded-xl font-semibold text-[0.95rem] border border-primary bg-primary text-white hover:bg-white hover:text-primary transition-all shadow-sm">
+                <a href="{{ route('login') }}"  class="inline-flex items-center gap-2 px-7 py-2 rounded-xl font-semibold text-[0.95rem] border border-primary bg-primary text-white hover:bg-white hover:text-primary transition-all shadow-sm">
                     Sign In
                 </a>    
-                <a href="{{ route('auth.register') }}" class="inline-flex items-center gap-2 px-7 py-2 rounded-xl font-semibold text-[0.95rem] border text-primary border-primary hover:bg-primary hover:text-white transition-all">
+                <a href="{{ route('register') }}" class="inline-flex items-center gap-2 px-7 py-2 rounded-xl font-semibold text-[0.95rem] border text-primary border-primary hover:bg-primary hover:text-white transition-all">
                     Sign Up
                 </a>    
             </div>
@@ -51,10 +53,13 @@
                         <i class="fas fa-calendar-alt text-primary text-sm"></i>
                         <span class="text-sm font-medium">Planting Schedule</span>
                     </a>
-                    <button class="w-full flex items-center gap-3 px-4 py-3 text-slate-800 hover:bg-gray-50 transition-colors no-underline border-t border-gray-100">
-                        <i class="fas fa-sign-out-alt text-red-500 text-sm"></i>
-                        <span class="text-sm font-medium">Déconnexion</span>
-                    </button>
+                    <form method="POST" action="{{ route('auth.logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 text-slate-800 hover:bg-gray-50 transition-colors no-underline border-t border-gray-100">
+                            <i class="fas fa-sign-out-alt text-red-500 text-sm"></i>
+                            <span class="text-sm font-medium">Déconnexion</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         @endauth
@@ -72,15 +77,19 @@
         <div class="flex flex-col gap-4">
           <a href="#" class="text-slate-800 no-underline font-medium hover:text-primary transition-colors px-2 py-1">Accueil</a>
           <a href="{{ route('products') }}" class="text-slate-800 no-underline font-medium hover:text-primary transition-colors px-2 py-1">Shop Products</a>
-          <a href="#" class="text-slate-800 no-underline font-medium hover:text-primary transition-colors px-2 py-1">Resources</a>
+          
+          @auth
+          <a href="{{ route('favorite.list') }}" class="text-slate-800 no-underline font-medium hover:text-primary transition-colors px-2 py-1">Favorites</a>
+          @endauth
+          
           <a href="#" id="mobileDashboardLink" class="hidden text-slate-800 no-underline font-medium hover:text-primary transition-colors px-2 py-1">My Garden</a>
           
           @guest
             <div id="mobileGuestActions" class="flex flex-col gap-3 pt-2">
-              <a href="{{ route('auth.login') }}" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-semibold text-[0.95rem] border border-primary bg-primary text-white hover:bg-white hover:text-primary transition-all">
+              <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-semibold text-[0.95rem] border border-primary bg-primary text-white hover:bg-white hover:text-primary transition-all">
                   Sign In
                 </a>    
-                <a href="{{ route('auth.register') }}" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-semibold text-[0.95rem] border text-primary border-primary hover:bg-primary hover:text-white transition-all">
+                <a href="{{ route('register') }}" class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-semibold text-[0.95rem] border text-primary border-primary hover:bg-primary hover:text-white transition-all">
                     Sign Up
                 </a>   
             </div>
@@ -100,10 +109,13 @@
                         <i class="fas fa-leaf text-primary text-sm"></i>
                         <span class="text-sm font-medium">My Orders</span>
                     </a>
-                    <button class="w-full flex items-center gap-3 px-4 py-3 text-slate-800 hover:bg-gray-100 transition-colors no-underline border-t border-gray-200">
-                        <i class="fas fa-sign-out-alt text-red-500 text-sm"></i>
-                        <span class="text-sm font-medium">Déconnexion</span>
-                    </button>
+                    <form method="POST" action="{{ route('auth.logout') }}">
+                        @csrf
+                        <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 text-slate-800 hover:bg-gray-100 transition-colors no-underline border-t border-gray-200">
+                            <i class="fas fa-sign-out-alt text-red-500 text-sm"></i>
+                            <span class="text-sm font-medium">Déconnexion</span>
+                        </button>
+                    </form>
                 </div>
             </div>
             @endauth  

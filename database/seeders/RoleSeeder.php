@@ -9,5 +9,6 @@ class RoleSeeder extends Seeder {
     public function run(): void {
         Role::firstOrCreate(['name' => "ROLE_ADMIN"]);
         Role::firstOrCreate(['name' => "ROLE_USER"]);
+        Role::firstOrCreate(['name' => "ROLE_MANAGER"]);
     }
 }

@@ -46,9 +46,9 @@
                 </div>
                 <p class="text-slate-500 text-xs mb-4 line-clamp-1 leading-relaxed">{{ $product->name }}</p>
                 <div class="flex items-center gap-2">
-                    <button class="flex-grow bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-light transition-all shadow-sm btn-shadow active:scale-95 text-xs">
+                    <a href="" class="flex-grow text-center bg-primary text-white font-bold py-2 px-4 rounded-lg hover:bg-primary-light transition-all shadow-sm btn-shadow active:scale-95 text-xs">
                         View Details
-                    </button>
+</a>
                     @auth    
                     <form method="POST" action="{{ route("favorite.toggle", $product->id)}}">
                       @csrf

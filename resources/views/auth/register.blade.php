@@ -3,7 +3,7 @@
      <main class="min-h-screen py-12 px-6">
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 gap-8">
-                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8 max-w-md mx-auto w-full">
                     <div class="mb-8">
                         <h2 class="font-serif text-3xl font-bold text-primary mb-2">Inscription</h2>
                         <p class="text-gray-600">Créez votre compte GreenTech</p>
